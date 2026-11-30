@@ -1,0 +1,56 @@
+UNIGAMES – GESTÃO COMERCIAL | ATUALIZAÇÃO 2020
+Versão 2026.10.21.2020
+
+INSTALAÇÃO — ESTA VERSÃO TEM SQL NOVO
+1. No SQL Editor do Supabase, execute 38-atualizar-vendas-reimportadas.sql.
+   Requer a importação configurada e SQLs 36/37 já instalados. Se já instalados, não os repita.
+   O SQL 38 cria funções de atualização; não corrige ou modifica automaticamente os registros da carteira.
+2. Publique TODOS os arquivos do ZIP na pasta do site, mantendo mapa-assets.
+3. Aguarde a publicação no GitHub Pages e confira a atualização em Minha conta.
+4. Reimporte a planilha corrigida que CONTENHA os IDs das vendas a atualizar.
+Não é necessário apagar a carteira ou os clientes.
+
+COMO FUNCIONA A CORREÇÃO
+Cada venda continua com um único ID por carteira.
+A reimportação agora atualiza fatos alterados da venda: data, situação, vendedor, pagamento, total e produtos/quantidades/valores dos itens.
+Uma lista de produtos detalhada substitui a lista antiga daquele ID, permitindo corrigir quantidades e remover itens da venda.
+Campos vazios em arquivos parciais não apagam informações preenchidas; uma lista de itens vazia não apaga os itens antigos.
+Nome, CPF, telefone, apelido, anotações e acompanhamentos do cadastro existente permanecem preservados. Desconto confirmado manualmente mantém prioridade sobre o desconto do arquivo.
+O ID não é transferido para outro cliente ao corrigir os fatos da venda. O vínculo atual do cliente é mantido e não se cria uma segunda ficha para o mesmo ID.
+As compras anteriores que não fazem parte do arquivo continuam preservadas.
+A ausência de um ID na nova planilha NÃO exclui nem cancela a venda já salva. Para corrigir um cancelamento, o arquivo precisa trazer o mesmo ID com a situação atualizada.
+
+CASO ANDERSON / MARIA SUYANE
+Para corrigir a venda 332525, reimporte um relatório que traga esse ID com MARIA SUYANE como vendedor.
+Reimportar apenas o relatório do Anderson, que não contém esse pedido, não altera esse ID.
+Após a gravação e recarga, o pedido deixa de compor o faturamento do Anderson e passa a compor o de Maria, mantendo seu valor no total da loja se continuar finalizado.
+Nenhuma alteração real foi aplicada nesta sessão ao banco de produção. A correção será aplicada pela reimportação após instalar esta atualização.
+
+ENVIO EFICIENTE E CONFIRMAÇÃO
+Vendas idênticas continuam sem reenvio. Dados novos e vendas alteradas são enviados; o restante é preservado.
+Se houver correções, o site verifica a presença do SQL 38 antes de enviar lotes. Sem a função instalada, informa o arquivo necessário e interrompe o envio.
+A conclusão original do importador e as correções são executadas em uma única transação. Se a conclusão falhar, a operação não fica parcialmente confirmada.
+A revisão da carteira é conferida para evitar sobrescrever alterações concorrentes. A função só atua na carteira do usuário autenticado com permissão de edição.
+Após recarregar os dados, o site compara as vendas alteradas com o esperado. Se não confirmar a atualização, apresenta um erro específico em vez de anunciar sucesso.
+O resumo de conclusão informa as vendas existentes atualizadas e conferidas.
+Os totais da ficha são recalculados. Uma venda cancelada permanece no histórico, mas deixa de integrar os totais de compras finalizadas.
+Os relatórios por vendedor usam os dados recarregados; valores não são ajustados artificialmente para coincidir com referências digitadas.
+
+VISUAL POR VENDEDOR
+Cabeçalho azul com maior contraste, ação de conferência em destaque, cartões com bordas e profundidade mais definidas e cartão conjunto dos serviços realçado.
+Mantidos os filtros por mês, data ou intervalo, as consultas por categoria e a composição do faturamento com Clientes Unigames.
+Garantia + pacote essencial continuam em um único cartão, com quantidade somada e percentual conjunto, e suas unidades entram em Itens vendidos.
+
+MAPA
+Cabeçalho de referência em azul, abas destacadas, área do mapa ampliada e cartões de regiões com melhor hierarquia.
+Lista regional com rolagem própria e acesso aos clientes da área. Estrutura ajustada para computador e celular.
+Marcadores e distâncias continuam aproximados, não representam endereços individuais ou trajeto rodoviário.
+A visualização depende de OpenStreetMap/Photon; regiões não localizadas são sinalizadas.
+Publique mapa-regioes-1980.html e mapa-assets: o nome do arquivo é mantido por compatibilidade.
+
+TESTES REALIZADOS
+JavaScript: atualização de vendedor/data/situação/pagamento/valor/itens pelo ID, preservação do cliente e demais compras, cancelamento recalculando totais, reimportação idêntica sem envio.
+Fluxo completo de importação com banco simulado: envio só da venda alterada, confirmação pela nova função, dados recarregados, SQL ausente bloqueando antes dos lotes e repetição sem reenvio.
+PostgreSQL/PGlite: sintaxe e reaplicação do SQL 38; correções efetivadas mesmo quando o importador anterior preserva o registro; total da ficha recalculado; conta diferente intacta; falta de permissão e revisão antiga recusadas; falha após a conclusão original desfazendo a transação e preservando os lotes.
+Interface: navegação única das 19 análises de relatórios, modos claro/escuro e larguras de computador/celular, métricas e mapa com respostas geográficas simuladas.
+Não houve publicação automática nem acesso autenticado ao Supabase de produção. A validação com o importador real do projeto acontecerá na reimportação após a instalação.

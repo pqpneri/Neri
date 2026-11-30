@@ -1,0 +1,66 @@
+UNIGAMES – GESTÃO COMERCIAL | ATUALIZAÇÃO 2030
+Versão: 2026.10.21.2030
+
+PUBLICAÇÃO
+Publique todos os arquivos do ZIP na pasta do site. Preserve mapa-assets e o arquivo mapa-regioes-1980.html, cujo nome é mantido por compatibilidade.
+Aguarde o GitHub Pages concluir a publicação e confira a atualização em Minha conta.
+Não há SQL novo nesta versão. O SQL 38 da atualização 2020 continua necessário para corrigir vendas existentes por reimportação. Se já foi instalado, não precisa executar novamente. Ele e os SQLs anteriores necessários estão incluídos para instalações pendentes.
+O guia 2020 também acompanha o pacote com as instruções de reimportação.
+
+LOGIN CORRIGIDO
+Corrigido o problema dos ícones grandes e pretos nos botões Entrar e Criar conta.
+A decoração automática das abas não atua mais na área de autenticação.
+Os dois botões têm ícones próprios, contornados e com dimensões explícitas. Texto e seleção permanecem legíveis no computador e celular, antes de qualquer login.
+
+MENUS E SUBMENUS
+Bordas, espaçamento, realce e passagem do mouse refinados nas navegações principais e subabas.
+Menus de relatórios mantêm uma navegação única com ícone e nome, com submenu contextual e rolagem horizontal no celular.
+Ícones gerados agora incluem dimensões e traço no próprio SVG, evitando depender apenas do CSS para ficarem legíveis.
+
+POR VENDEDOR: COMPARAÇÃO DA EQUIPE
+Nova seção Acompanhamento por vendedor, dentro da subaba Por vendedor.
+Mostra todos os vendedores com vendas finalizadas no mês, dia ou intervalo selecionado, respeitando o produto desconsiderado nas contagens e usando a carteira atual.
+Colunas: faturamento, vendas, itens, celulares, Realme, notebooks, computadores, garantia + pacote, fretes e ticket médio.
+O nome do vendedor abre seu resumo individual. A tabela continua comparando todos do período; selecionar um vendedor não apaga a comparação da equipe.
+Ordenação por faturamento. Resumo informa maior receita e participação no total do recorte. O CSV inclui todos os vendedores e as métricas correspondentes.
+No celular, a tabela é rolável horizontalmente dentro de seu bloco, sem ampliar a largura da página.
+Os dados não representam carteiras de outros usuários nem vendas que não foram importadas.
+
+DADOS E RESUMOS
+FRETE é contabilizado uma única vez pela quantidade do item. A contagem aparece na composição dos itens e na tabela da equipe.
+Produtos, fretes, garantia estendida e pacote essencial entram em Itens vendidos. INDICAÇÃO permanece fora. O campo Desconsiderar produto continua podendo excluir FRETE ou outro termo das contagens.
+Garantia + pacote essencial continuam em um único cartão: soma das unidades dos serviços e percentual conjunto sobre notebooks/computadores do recorte. Não é exigido o mesmo pedido e a proporção não comprova cobertura individual.
+Novas leituras: receita média por dia COM VENDA registrada e quantidade média de itens por venda. O texto informa a base usada, sem tratar dias sem dados como dias trabalhados.
+Faturamento continua usando os totais originais das vendas finalizadas, incluindo Clientes Unigames, sem somar duas vezes o mesmo ID. FRETE não é somado novamente ao valor financeiro: já faz parte do total original da venda.
+Vendedores sem nome são agrupados como Não informado, sem atribuição por suposição.
+
+CARTÃO DO CLIENTE: PRODUTO PRINCIPAL
+Na compra mais recente que atende aos filtros, o primeiro produto é o de maior valor unitário disponível.
+Cálculo: Total Item ÷ Quantidade. Em empate, maior valor total da linha e depois nome.
+Isso evita que um acessório barato ou FRETE apareça antes do equipamento só por estar na primeira linha da planilha.
+O cartão mantém a quantidade e a indicação de outros produtos. Compras e itens não são removidos do histórico.
+Ao filtrar uma compra antiga por ID ou data, o produto e a data exibidos no cartão passam a corresponder à venda encontrada, em vez de exibir a compra mais recente de outro período.
+Sem valores detalhados dos itens, não é possível inferir com precisão qual produto teve maior preço.
+
+FILTRO POR ID DA VENDA
+Novo campo ID da venda em Filtrar carteira.
+Busca exata, desconsiderando zeros à esquerda em IDs numéricos. Exemplo: 000332525 corresponde a 332525.
+Pode ser combinado com mês, datas, vendedor e produto. As condições precisam corresponder à MESMA venda finalizada.
+Limpar filtros também limpa o ID. A contagem de filtros ativos inclui esse campo.
+Clientes Unigames continuam fora da lista de clientes; seus pedidos permanecem disponíveis nos relatórios e na conferência de faturamento.
+
+MAPA
+Novo conjunto de controles: Centralizar mapa e Recarregar mapa, sobre a área do mapa.
+Melhor hierarquia nos cartões das regiões, cores nas bordas, linhas de proximidade e adaptação do painel lateral ao celular.
+O mapa recalcula suas dimensões ao redimensionar ou voltar à tela, reduzindo recortes e áreas não renderizadas.
+O enquadramento final ocorre após a localização das regiões, evitando saltos a cada marcador recebido.
+Falhas no carregamento das imagens do mapa geram um aviso. A lista de clientes da área permanece acessível mesmo se a biblioteca do mapa não carregar.
+Mantidos origem no Shopping Tacaruna, top 5 regiões, distância aproximada em linha reta, cache de localização e acesso aos clientes da área.
+Painel regional acompanha o tema claro/escuro. O mapa-base mantém as cores cartográficas originais.
+Depende de OpenStreetMap/Photon; não representa endereços individuais nem rotas. Regiões não localizadas com segurança são sinalizadas.
+
+VALIDAÇÃO
+Testes locais em larguras de computador e celular, claro/escuro: login com ícones únicos e dimensões corretas, 19 análises de relatórios sem menus duplicados, quadro por vendedor e seleção individual, FRETE contado uma única vez, produto principal por maior valor unitário, ID exato combinado com mês/produto e limpeza dos filtros.
+Mapa: marcadores, distâncias e cache com respostas geográficas simuladas; carregamento sem Leaflet mantendo a consulta dos clientes da área.
+Regressão da reimportação: novos dados e alterações enviados, atualização do vendedor confirmada após recarga, repetição idêntica sem envio e ausência do SQL 38 bloqueando antes dos lotes.
+Nenhum acesso autenticado ao banco de produção ou publicação automática foi feito. Imagens cartográficas e respostas de banco foram simuladas nos testes.

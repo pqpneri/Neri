@@ -1,0 +1,27 @@
+UNIGAMES – GESTÃO COMERCIAL | ATUALIZAÇÃO 1930
+
+INSTALAÇÃO
+1. No SQL Editor do Supabase, execute 37-cadastros-reutilizados-vendas-unicas.sql inteiro. Ele exige as migrações anteriores até 33 e 36. O arquivo 36 está incluído para quem ainda não o aplicou; nesse caso execute 36 antes de 37.
+2. Publique index.html, version.json e excel-reader-1280.js juntos na pasta do site. O index.html já contém o código da aplicação; não precisa publicar cloud-app.js.
+3. Aguarde o GitHub Pages concluir a publicação, recarregue o site e entre novamente. A versão deste pacote é 2026.10.20.1930.
+4. Faça primeiro uma importação pequena e confira o resumo. Sem a função nova do SQL37, a importação para antes de enviar os lotes e informa a dependência.
+
+CADASTROS E VENDAS
+- Reaproveita o cadastro verificado no diretório do banco, sem criar outra cópia dos mesmos dados. Dados existentes na carteira são preservados; campos ausentes podem ser complementados. Nome igual sozinho não autoriza juntar pessoas diferentes.
+- Cada ID de venda fica uma única vez por carteira, mesmo se o arquivo o associar a outro cliente. A mesma venda em carteiras de usuários diferentes não é bloqueada por essa regra.
+- Preserva o vínculo existente e os valores quando a importação contradiz a venda já armazenada; mostra os IDs conflitantes no resumo para revisão. Não soma duas vezes a mesma venda.
+- Pode complementar detalhes compatíveis, como itens ausentes e metadados de desconto. Um cliente novo cuja única venda já pertence a outro cadastro não gera uma ficha vazia.
+- O resumo informa vínculos repetidos ignorados, clientes sem novas vendas omitidos e conflitos preservados, além dos resultados anteriores.
+- O SQL37 não faz limpeza em massa de todas as contas ao instalar. Antes da próxima importação, a carteira do usuário é conferida; duplicidades de ID existentes nela são consolidadas com recálculo dos totais. Os cadastros não são apagados. Não há tarefa de varredura contínua.
+- A reutilização usa autorização temporária por usuário, identidade e conteúdo conferido. Referências inventadas ou provenientes de outra conta são recusadas pelo banco.
+
+VISUAL
+- Login com transparência, desfoque e bordas claras, mantendo o conteúdo legível.
+- Exemplo do nome de usuário alterado para “ex.: seu.usuario”.
+- Blocos coloridos com fundos realmente translúcidos, mantendo cores diferentes e contraste.
+- Sugestões de orçamento com espaço separado para ícone, nome longo e seta.
+- Contadores de notificações legíveis, inclusive quando estão zerados.
+- Prioridades dos relatórios com divisões, contadores e destaques mais claros.
+
+VERIFICAÇÃO
+Testes locais de JavaScript e PostgreSQL/PGlite: reutilização de cadastro, proteção de referências, ID único por carteira, totais recalculados e isolamento entre usuários. Navegador: login e orçamentos em 1440px/390px, contadores, transparência computada e regressão das 19 análises de relatórios nos dois tamanhos. Não foram executadas alterações nem testes autenticados no seu Supabase de produção. A proteção no banco depende da instalação do SQL37.
